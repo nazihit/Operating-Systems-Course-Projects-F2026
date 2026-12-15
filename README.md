@@ -4,12 +4,12 @@
 
 Where should work happen, and how much data must move between stages? Two C++17 projects explore these questions in a kernel simulator and a Linux pipeline.
 
-## Projects
+## Computer assignments
 
-| Project | What it does | Key skills |
+| Assignment | Focus | Materials |
 | --- | --- | --- |
-| [CA1 · Kernel architecture simulator](CA1/) | Trace a 65-byte copy through monolithic, layered and modular kernels and compare internal transfers. | C++ interfaces, Kernel architecture |
-| [CA2 · Multiprocess signal pipeline](https://github.com/nazihit/Linux-Signal-Pipeline) | Repair signal windows in parallel and write the results in their original order. | Linux processes, Pipe protocols |
+| [CA1 · Kernel architecture simulator](CA1/) | Trace a 65-byte copy through monolithic, layered and modular kernels and compare internal transfers. | [Assignment](CA1/Assignment.pdf) · [Report](CA1/docs/REPORT.md) |
+| [CA2 · Multiprocess signal pipeline](CA2/) | Repair signal windows in parallel and write the results in their original order. | [Assignment](CA2/Assignment.pdf) · [Design](CA2/DESIGN.md) · [Experiments](CA2/LEARNING.md) |
 
 ## Where to start
 
