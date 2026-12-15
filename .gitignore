@@ -1,0 +1,28 @@
+# Local environments and editors
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
+*.bak
+*.asv
+
+# Compiler and simulator output
+build/
+*.o
+*.d
+*.exe
+*.vvp
+*.vcd
+*.wlf
+*.qdb
+*.rpt
+work/
+transcript
+db/
+incremental_db/
+output_files/
+simulation/
+debug_out/

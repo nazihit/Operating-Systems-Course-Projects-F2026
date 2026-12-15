@@ -1,0 +1,7 @@
+# Keep the language summary focused on the project implementations.
+*.v linguist-language=Verilog
+*.sv linguist-language=SystemVerilog
+*.m linguist-language=MATLAB
+*.mem -diff
+*.sh text eol=lf
+*.pl text eol=lf
