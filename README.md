@@ -1,22 +1,26 @@
 # Operating Systems
 
-**University of Tehran** · Fall 2026 (پاییز ۱۴۰۵)
+**University of Tehran** · Fall 2026 (پاییز ۱۴۰۵) · C++17
 
-Where should work happen, and how much data must move between stages? Two C++17 projects explore these questions in a kernel simulator and a Linux pipeline.
+The first project follows a file copy through three simulated kernels. The second uses Linux processes and pipes to repair signal samples while preserving their order.
 
-## Computer assignments
+| Project | Source | Description | Report |
+| --- | --- | --- | --- |
+| [CA1 · Kernel architecture simulator](CA1/) | [Three kernels and tests](CA1/Source/) | [Project brief](CA1/Description/) · [PDF](CA1/Description/Assignment.pdf) | [Trace comparison](CA1/Report/) |
+| [CA2 · Multiprocess signal pipeline](CA2/) | [Pipeline and tests](CA2/Source/) | [Project brief](CA2/Description/) · [PDF](CA2/Description/Assignment.pdf) | [Design, experiments and results](CA2/Report/) |
 
-| Assignment | Focus | Materials |
-| --- | --- | --- |
-| [CA1 · Kernel architecture simulator](CA1/) | Trace a 65-byte copy through monolithic, layered and modular kernels and compare internal transfers. | [Assignment](CA1/Assignment.pdf) · [Report](CA1/docs/REPORT.md) |
-| [CA2 · Multiprocess signal pipeline](CA2/) | Repair signal windows in parallel and write the results in their original order. | [Assignment](CA2/Assignment.pdf) · [Design](CA2/DESIGN.md) · [Experiments](CA2/LEARNING.md) · [ZIP](CA2/Submission.zip) |
+## Run the projects
 
-## Where to start
+Use GNU Make and a C++17 compiler. CA2 also needs Linux and Python 3 for the test suite. Run these commands from the repository root.
 
-For a 65-byte copy, the layered design moves **450 modeled bytes** internally. The other two move **130** each. [The trace](CA1/) explains how to reproduce these counts with `make run`.
+```sh
+make -C CA1/Source run
+make -C CA2/Source test
+```
 
-## Running the examples
+## Results to explore
 
-Build with Make and a C++17 compiler. The pipeline needs Linux and uses Python 3 for its test suite.
+- **CA1** · Copying 65 bytes produces the same three disk reads and two writes in all three kernels. The [trace](CA1/Report/comparison_output.png) shows why the layered design accounts for 320 extra bytes of internal transfers.
+- **CA2** · A worker can fill its pipe and block while its parent waits for it to exit. The [8 MiB experiment](CA2/Report/Experiments.md) reproduces this problem and shows why the pipeline reads before calling `waitpid`.
 
-The [xv6 labs](https://github.com/nazihit/Operating-Systems-Lab-Course-Projects-F2026) apply related ideas inside a teaching kernel.
+The separate [Operating Systems Laboratory](https://github.com/nazihit/Operating-Systems-Lab-Course-Projects-F2026) covers shell and kernel changes in x86 xv6.
