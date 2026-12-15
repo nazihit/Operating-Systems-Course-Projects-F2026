@@ -4,7 +4,7 @@
 
 A C++17 pipeline reads one signal per line, marks outliers, normalizes each row and repairs complete windows in child processes. Workers may finish out of order. The parent still publishes chunks in input order and preserves the previous output if a stage fails.
 
-[Assignment](Assignment.pdf) · [Design](DESIGN.md) · [Experiments](LEARNING.md) · [Notebooks](notebooks/) · [Results](results/)
+[Assignment](Assignment.pdf) · [Design](DESIGN.md) · [Experiments](LEARNING.md) · [Notebooks](notebooks/) · [Results](results/) · [Complete submission (ZIP)](Submission.zip)
 
 **Skills practiced**  
 Linux processes · Pipe protocols · Bounded concurrency · Failure recovery
